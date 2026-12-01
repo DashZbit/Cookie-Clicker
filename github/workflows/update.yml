@@ -1,0 +1,26 @@
+name: Update Cookie Clicker
+
+on:
+  workflow_dispatch: # Allows manual runs from the Actions tab
+  schedule:
+    - cron: '0 0 * * 0' # Runs every Sunday at midnight UTC
+
+permissions:
+  contents: write # Grants permission to push updated files
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run update script
+        run: bash update.sh
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@://github.com"
+          git add .
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update Cookie Clicker assets" && git push)

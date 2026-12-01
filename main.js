@@ -170,7 +170,7 @@ var ajax=function(url,callback)
 }
 
 var DataDir='';//'//orteil.dashnet.org/data/';
-DataDir='https://orteil.dashnet.org/data/';
+DataDir='https://dashnet.org';
 
 var getJson=function(url,callback,error)
 {
@@ -1422,7 +1422,13 @@ Game.Launch=function()
 	+'</div>'+
 	(!App?'<div class="listing block" style="margin:8px 32px;font-size:11px;line-height:110%;color:rgba(200,200,255,1);background:rgba(128,128,255,0.15);" id="supportSection">'+loc(
 		"This version of Cookie Clicker is 100% free, forever. Want to support us so we can keep developing games? Here's some ways you can help:%1",
-		[(!App?'<br><br>&bull; '+(EN?'get ':'')+'<a href="https://store.steampowered.com/app/1454400/Cookie_Clicker/" target="_blank" class="highlightHover smallWhiteButton">Cookie Clicker on Steam</a>':'')+''+(EN?' (it\'s about 5 bucks)':'')+/*'<br><br>&bull; '+(EN?'support us on ':'')+'<a href="https://www.patreon.com/dashnet" target="_blank" class="highlightHover smallOrangeButton">Patreon</a>'+(EN?' (there\'s perks!)':'')+*/'<br><br>&bull; '+(EN?'check out our ':'')+'<a href="https://www.redbubble.com/people/dashnet" target="_blank" class="highlightHover smallWhiteButton">Shop</a>'+(EN?' with rad cookie shirts, hoodies and stickers':'')+((!App && EN)?'<br><br>&bull; disable your adblocker (if you want!)':'')]
+		[(!App?'<br><br>&bull; <a href="https://store.steampowered.com/app/1454400/Cookie_Clicker/" target="_blank" class="highlightHover smallWhiteButton">Cookie Clicker on Steam</a>':'')+''+(EN?' (it\'s about 5 bucks)':'')+
+		'<br><br>&bull; <a href="https://cookieclicker.com/" target="_blank" class="highlightHover smallWhiteButton">'+loc("Other versions")+'</a>'+
+		/*'<br><br>&bull; '+(EN?'support us on ':'')+'<a href="https://www.patreon.com/dashnet" target="_blank" class="highlightHover smallOrangeButton">Patreon</a>'+(EN?' (there\'s perks!)':'')+*/
+		/*'<br><br>&bull; '+(EN?'check out our ':'')+'<a href="https://www.redbubble.com/people/dashnet" target="_blank" class="highlightHover smallWhiteButton">Shop</a>'+(EN?' with rad cookie shirts, hoodies and stickers':'')+*/
+		'<br><br>&bull; <a href="https://fanga.me/r/cookie-clicker-collection" target="_blank" class="highlightHover smallWhiteButton">Shop</a> (Fangamer)'+
+		'<br><br>&bull; <a href="https://www.redbubble.com/people/dashnet" target="_blank" class="highlightHover smallWhiteButton">Shop</a> (Redbubble)'+
+		((!App && EN)?'<br><br>&bull; disable your adblocker (if you want!)':'')]
 	)+
 	'</div></div>':'')+
 	'<div class="listing warning">'+loc("Note: if you find a new bug after an update and you're using a 3rd-party add-on, make sure it's not just your add-on causing it!")+'</div>'+
@@ -2687,7 +2693,8 @@ Game.Launch=function()
 				});
 			}
 			
-			getJson(DataDir+'cookieclickerinfo.json',function(r){
+			var ReceiveInfo=function(r)
+			{
 				if (r)
 				{
 					var versions=r.versions||[];
@@ -2768,10 +2775,14 @@ Game.Launch=function()
 						{
 							var el=l('topLink-'+i);
 							if (!el) continue;
-							Game.attachTooltip(el,'<div style="padding:8px;width:250px;text-align:center;">'+me.tooltip+'</div>','this');
+							Game.attachTooltip(el,'<div style="padding:8px;width:250px;text-align:center;'+(me.tooltipStyle||'')+'">'+me.tooltip+'</div>','this');
 						}
 					}
 				}
+			};
+			
+			getJson(DataDir+'cookieclickerinfo.json',function(r){
+				ReceiveInfo(r);
 			});
 			
 		}
